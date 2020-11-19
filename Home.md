@@ -1,4 +1,10 @@
+# Rotas:
+
+## Obter a lista dos jogos mais populares
+
 `GET /covida/topgames`
+
+## Pesquisar jogos pelo nome
 
 `GET /covida/games/{gamename}`
 
