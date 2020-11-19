@@ -4,7 +4,7 @@
 
 `GET /covida/topgames`
 
-## Pesquisar jogos pelo nome
+### Pesquisar jogos pelo nome
 
 `GET /covida/games/{gamename}`
 
