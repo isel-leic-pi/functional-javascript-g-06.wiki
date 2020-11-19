@@ -1,0 +1,26 @@
+`GET /covida/games`
+
+`GET /covida/games/{gamename}`
+
+`PUT /covida/groups`
+     
+    Recebe o nome e descrição no body do pedido
+
+`PUT /covida/groups/{groupname}`
+
+    Recebe o novo nome e nova descrição no body do pedido
+
+`GET /covida/groups`
+
+`GET /covida/groups/{groupname}`
+
+`POST /covida/groups/{groupname}/games`
+
+    Recebe o nome do novo jogo a adicionar ao grupo no body do pedido
+
+`DELETE /covida/groups/{groupname}/games/{gamename}`
+
+`GET /covida/groups/{groupname}/games`
+
+
+
