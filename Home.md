@@ -1,10 +1,10 @@
-`GET /covida/games`
+`GET /covida/topgames`
 
 `GET /covida/games/{gamename}`
 
-`PUT /covida/groups`
+`PUT /covida/groups/{groupname}`
      
-    Recebe o nome e descrição no body do pedido
+    Recebe descrição no body do pedido
 
 `PUT /covida/groups/{groupname}`
 
@@ -20,7 +20,7 @@
 
 `DELETE /covida/groups/{groupname}/games/{gamename}`
 
-`GET /covida/groups/{groupname}/games`
+`GET /covida/groups/{groupname}/ratedgames`
 
 
 
