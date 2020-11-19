@@ -38,7 +38,7 @@
 
 `DELETE /covida/groups/{groupname}/games/{gamename}`
 
-##Obter os jogos de um grupo que têm uma votação média (total_rating) entre dois valores (mínimo e máximo) entre 0 e 100, sendo estes valores parametrizáveis no pedido. Os jogos vêm ordenadas por ordem decrescente da votação média. 
+## Obter os jogos de um grupo que têm uma votação média (total_rating) entre dois valores (mínimo e máximo) entre 0 e 100, sendo estes valores parametrizáveis no pedido. Os jogos vêm ordenadas por ordem decrescente da votação média. 
 
 `GET /covida/groups/{groupname}/ratedgames`
 
