@@ -11,9 +11,11 @@ The next section describes the  API's available end points.
 ***
 
 ## Get most popular games
+
 ```http
 GET /covida/topgames
 ```
+
 * Request:
     
     * URL example: `http://localhost:8000/covida/topgames?limit=1`
@@ -46,16 +48,15 @@ GET /covida/topgames
     * Errors:
 
         * 400
+
 ***
-## Seach games by name
-``` http
-GET /covida/games/{gamename}
-```
-***
+
 ## Create a group
+
 ``` http
 PUT /covida/groups
 ```
+
 * Request:
 
     * URL example: `http://localhost:8000/covida/groups`
@@ -65,8 +66,8 @@ PUT /covida/groups
 
         ``` json
         {
-            "groupname": "G13",
-            "description": "G13 de PI"
+            "name": "G13",
+            "description": "G13 of PI"
         }
         ```
 
@@ -92,9 +93,40 @@ PUT /covida/groups
 
 ## Update a group
 
-`PUT /covida/groups/{groupname}`
+``` http
+PUT /covida/groups/{groupname}
+```
 
-    
+* Request:
+
+    * URL example: `http://localhost:8000/covida/groups/G13`
+    * Path parameters: 
+        * groupname - the name of the group to update
+    * Body example: 
+    ``` json
+    {
+        "name": "G15",
+        "description": "G15 of PI"
+    }
+
+* Response:
+
+    * Success:
+
+        * Status code: 200
+        * Content-Type: application/json
+        * Body example:
+        ``` json
+        {
+            "message": "Group with name G13 updated",
+            "uri": "/covida/groups/G15
+        }
+        ```
+    * Errors:
+
+        * 400 or 404
+
+***
 
 ## Listar todos os grupos
 
