@@ -1,14 +1,14 @@
 # Chelas Open VIDeogame Application (COVIDA)
 
+COVIDA provide, via a web interface, information about games and manage groups of favourite games.
+
 The base URI for the COVIDA API is `/covida`.
 
-COVIDA api uses **json** format for every request and response that have content on the body.
+COVIDA api uses **json** format for every request and response that have content on body.
 
-The next section describes the  API's availables end points.
-
+The next section describes the  API's available end points.
 
 ***
-
 
 ## Get most popular games
 ```http
@@ -25,37 +25,76 @@ GET /covida/topgames
 * Response:
 
     * Success:
+
         * Status code: 200
         * Content-Type: application/json
         * Body example:
+
         ``` json
-            [
-                {
-                    "name": "Game 1",
-                    "release date": "01/01/1971",
-                    "genres": ["genre 1", "genre 2"],
-                    "platforms": ["platfrom 1", "platform 2", "platform 3"], 
-                    "rating": 80.0,
-                    "description": "Description of the game"
-                }
-            ]
+        [
+            {
+                "name": "Game 1",
+                "release date": "01/01/1971",
+                "genres": ["genre 1", "genre 2"],
+                "platforms": ["platfrom 1", "platform 2", "platform 3"], 
+                "rating": 80.0,
+                "description": "Description of the game"
+            }
+        ]
         ```
- 
-## Pesquisar jogos pelo nome
+   
+    * Errors:
 
-`GET /covida/games/{gamename}`
+        * 400
+***
+## Seach games by name
+``` http
+GET /covida/games/{gamename}
+```
+***
+## Create a group
+``` http
+PUT /covida/groups
+```
+* Request:
 
-## Criar grupo atribuindo-lhe um nome e descrição
+    * URL example: `http://localhost:8000/covida/groups`
+    * Path parameters: None
+    * Content-Type: application/json
+    * Body example:
+
+        ``` json
+        {
+            "groupname": "G13",
+            "description": "G13 de PI"
+        }
+        ```
+
+* Response:
+
+    * Success:
+
+        * Status code: 201
+        * Content-Type: application/json
+        * Body example:
+
+            ``` json
+            {
+                "message": "Group with name G13 created.",
+                "uri": "/covida/groups/G13
+            }
+            ```
+    * Errors:
+
+        * 400
+
+***
+
+## Update a group
 
 `PUT /covida/groups/{groupname}`
-     
-    Recebe descrição no body do pedido
 
-## Editar grupo, alterando o seu nome e descrição
-
-`PUT /covida/groups/{groupname}`
-
-    Recebe o novo nome e nova descrição no body do pedido
+    
 
 ## Listar todos os grupos
 
