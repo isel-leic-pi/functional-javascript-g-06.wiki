@@ -1,8 +1,19 @@
-# Rotas:
+# Chelas Open VIDeogame Application (COVIDA)
 
-## Obter a lista dos jogos mais populares
+The base URI for the COVIDA API is `/covida`.
+
+COVIDA api uses **json** format for every request and response that have content on the body.
+
+The next section describes the  API's availables end points.
+
+
+***
+
+
+### Obter a lista dos jogos mais populares
 
 `GET /covida/topgames`
+
 
 ## Pesquisar jogos pelo nome
 
