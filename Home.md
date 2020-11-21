@@ -44,7 +44,6 @@ GET /covida/topgames
             }
         ]
         ```
-   
     * Errors:
 
         * 400
@@ -63,13 +62,12 @@ PUT /covida/groups
     * Path parameters: None
     * Content-Type: application/json
     * Body example:
-
-        ``` json
-        {
-            "name": "G13",
-            "description": "G13 of PI"
-        }
-        ```
+    ``` json
+    {
+        "name": "G13",
+        "description": "Description of G13"
+    }
+    ```
 
 * Response:
 
@@ -78,13 +76,12 @@ PUT /covida/groups
         * Status code: 201
         * Content-Type: application/json
         * Body example:
-
-            ``` json
-            {
-                "message": "Group with name G13 created.",
-                "uri": "/covida/groups/G13
-            }
-            ```
+        ``` json
+        {
+            "message": "Group with name G13 created.",
+            "uri": "/covida/groups/G13
+        }
+        ```
     * Errors:
 
         * 400
@@ -106,8 +103,9 @@ PUT /covida/groups/{groupname}
     ``` json
     {
         "name": "G15",
-        "description": "G15 of PI"
+        "description": "Description of G15"
     }
+    ```
 
 * Response:
 
@@ -128,11 +126,43 @@ PUT /covida/groups/{groupname}
 
 ***
 
-## Listar todos os grupos
+## Get all groups
 
-`GET /covida/groups`
+``` http
+GET /covida/groups
+```
+* Request:
 
-## Obter os detalhes de um grupo, com o seu nome, descrição e nomes dos jogos que o constituem.
+    * URL: `http://localhost:8000/covida/groups`
+    * Path parameters: None
+    * Body: None
+
+* Response:
+
+    * Success:
+        
+        * Status code: 200
+        * Content-Type: application/json
+        * Body example:
+        
+        ``` json
+        [
+            {
+                "name": "G13",
+                "description": "Description of G13",
+                "games": ["Game 1", "Game 2", "Game 3"]
+            },
+            {
+                "name": "G15",
+                "description": "Description of G15",
+                "games": ["Game 1"]
+            }
+        ]
+        ```
+
+***
+            
+## Get the details of a group
 
 `GET /covida/groups/{groupname}`
 
