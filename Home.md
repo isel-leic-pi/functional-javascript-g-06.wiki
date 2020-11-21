@@ -26,6 +26,7 @@ GET /covida/topgames
 
     * Success:
         * Status code: 200
+        * Content-Type: application/json
         * Body example:
         ``` json
             [
