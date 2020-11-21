@@ -10,7 +10,7 @@ The next section describes the  API's availables end points.
 ***
 
 
-### Get most popular games
+## Get most popular games
 ```http
 GET /covida/topgames
 ```
