@@ -10,11 +10,36 @@ The next section describes the  API's availables end points.
 ***
 
 
-### Obter a lista dos jogos mais populares
+### Get most popular games
+```http
+GET /covida/topgames
+```
+* Request:
+    
+    * URL example: `http://localhost:8000/covida/topgames?limit=1`
+    * Path parameters: None
+    * Query string:
+        * limit - the maximum number of games returned 
+    * Body: None
 
-`GET /covida/topgames`
+* Response:
 
-
+    * Success:
+        * Status code: 200
+        * Body example:
+        ``` json
+            [
+                {
+                    "name": "Game 1",
+                    "release date": "01/01/1971",
+                    "genres": ["genre 1", "genre 2"],
+                    "platforms": ["platfrom 1", "platform 2", "platform 3"], 
+                    "rating": 80.0,
+                    "description": "Description of the game"
+                }
+            ]
+        ```
+ 
 ## Pesquisar jogos pelo nome
 
 `GET /covida/games/{gamename}`
