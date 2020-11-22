@@ -246,7 +246,7 @@ DELETE /covida/groups/{groupname}/games/{gamename}
 
     * URL example: `http://localhost:8000/covida/groups/G13/games/Game1`
     * Path parameters:
-        * groupname - the name of the group to delete a game
+        * groupname - the name of the group to delete the game
         * gamename - the name of the game to delete
    * Body: None
 
