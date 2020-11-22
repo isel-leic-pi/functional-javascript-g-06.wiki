@@ -292,7 +292,7 @@ GET /covida/groups/{groupname}/ratedgames
         * Content-Type: application/json
         * Body example: 
         ``` json
-        ["Game 1, "Game 2", "Game 3"]
+        ["Game 1", "Game 2", "Game 3"]
         ```
 
     * Errors:
