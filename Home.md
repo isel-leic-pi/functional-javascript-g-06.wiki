@@ -131,6 +131,7 @@ PUT /covida/groups/{groupname}
 ``` http
 GET /covida/groups
 ```
+
 * Request:
 
     * URL: `http://localhost:8000/covida/groups`
@@ -144,7 +145,6 @@ GET /covida/groups
         * Status code: 200
         * Content-Type: application/json
         * Body example:
-        
         ``` json
         [
             {
@@ -164,7 +164,39 @@ GET /covida/groups
             
 ## Get the details of a group
 
-`GET /covida/groups/{groupname}`
+``` http
+GET /covida/groups/{groupname}
+```
+
+* Request:
+
+    * URL example: `http://localhost:8000/covida/groups/G13`
+    * Path parameters:
+        * groupname - the name of the group to get the details
+    * Body: None
+
+* Response:
+
+    * Success:
+
+        * Status code: 200
+        * Content-Type: apllication/json
+        * Body example:
+        ``` json
+        [
+            {
+                "name": "G13",
+                "description": "Description of G13",
+                "games": ["Game 1", "Game 2", "Game 3"]
+            }
+        ]
+        ```
+
+    * Errors: 
+
+        * 404
+
+***
 
 ## Adicionar um jogo a um grupo
 
