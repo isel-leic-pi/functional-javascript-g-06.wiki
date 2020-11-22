@@ -327,4 +327,10 @@ GET /covida/groups/{groupname}/ratedgames
 
         * 400 or 404
 
+***
+
+## Error Treatment
+
+TODO
+
 
