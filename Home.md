@@ -50,6 +50,34 @@ GET /covida/topgames
 
 ***
 
+## Search game by name
+
+``` http
+GET /covida/games/{gamename}
+```
+
+* Request:
+
+    * URL example: `http://localhost:8000/covida/games/Game1`
+    * Path parameters: 
+        * gamename - the name of the game to search for
+    * Body: None
+
+* Response:
+
+    * Success:
+
+        * Status code: 200
+        * Content-Type: application/json
+        * Body example:
+        ``` json
+        ["Game1: edition X", "Game1: edition Y"]
+        ```
+
+    * Errors:
+
+        * 400
+
 ## Create a group
 
 ``` http
