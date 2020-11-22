@@ -269,9 +269,34 @@ DELETE /covida/groups/{groupname}/games/{gamename}
 
 ***
  
-## Obter os jogos de um grupo que têm uma votação média (total_rating) entre dois valores (mínimo e máximo) entre 0 e 100, sendo estes valores parametrizáveis no pedido. Os jogos vêm ordenadas por ordem decrescente da votação média. 
+## Get games from group which have a average rating between some range
 
-`GET /covida/groups/{groupname}/ratedgames`
+``` http
+GET /covida/groups/{groupname}/ratedgames
+```
 
+* Request:
+
+    * URL example: `http://localhost:8000/covida/groups/G13/ratedgames`
+    * Path parameters: None
+    * Query string:
+        * min - the minimum rating value
+        * max - the maximum rating value
+    * Body: None
+
+* Response : 
+
+    * Success:
+
+        * Status code: 200
+        * Content-Type: application/json
+        * Body example: 
+        ``` json
+        ["Game 1, "Game 2", "Game 3"]
+        ```
+
+    * Errors:
+
+        * 400 or 404
 
 
