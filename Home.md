@@ -259,7 +259,7 @@ DELETE /covida/groups/{groupname}/games/{gamename}
         * Body example:
         ``` json
         {
-            "message": "Game named Game1 deleted from group G13,
+            "message": "Game named Game1 deleted from group G13",
             "uri": "/covida/groups/G13/"
         }
 
