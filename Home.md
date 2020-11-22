@@ -180,7 +180,7 @@ GET /covida/groups/{groupname}
     * Success:
 
         * Status code: 200
-        * Content-Type: apllication/json
+        * Content-Type: application/json
         * Body example:
         ``` json
         [
@@ -198,16 +198,77 @@ GET /covida/groups/{groupname}
 
 ***
 
-## Adicionar um jogo a um grupo
+## Add a game to a group
 
-`POST /covida/groups/{groupname}/games`
+``` http
+POST /covida/groups/{groupname}/games
+```
 
-    Recebe o nome do novo jogo a adicionar ao grupo no body do pedido
+* Request:
 
-## Remover um jogo de um grupo
+    * URL example: `http://localhost:8000/covida/groups/G13/games`
+    * Path parameters: 
+        * groupname - the name of the group to add the game
+    * Content-Type: application/json
+    * Body example:
+    ````json
+    {
+        "name": "Game 1"
+    }
+    ```
 
-`DELETE /covida/groups/{groupname}/games/{gamename}`
+* Response: 
 
+    * Success:
+
+        * Status code: 200
+        * Content-Type: application/json
+        * Body example:
+        ``` json
+        {
+            "message": "Game named Game 1 added to group G13",
+            "uri": "/covida/groups/G13"
+        }
+        ```
+    * Erros:
+
+        * 400 or 404
+
+***
+
+## Delete a game from a group
+
+``` http
+DELETE /covida/groups/{groupname}/games/{gamename}
+```
+
+* Request: 
+
+    * URL example: `http://localhost:8000/covida/groups/G13/games/Game1`
+    * Path parameters:
+        * groupname - the name of the group to delete a game
+        * gamename - the name of the game to delete
+   * Body: None
+
+* Response:
+
+    * Success:
+
+        * Status code: 200
+        * Content-Type: application/json
+        * Body example:
+        ``` json
+        {
+            "message": "Game named Game1 deleted from group G13,
+            "uri": "/covida/groups/G13/"
+        }
+
+    * Erros:
+
+        * 400 or 404
+
+***
+ 
 ## Obter os jogos de um grupo que têm uma votação média (total_rating) entre dois valores (mínimo e máximo) entre 0 e 100, sendo estes valores parametrizáveis no pedido. Os jogos vêm ordenadas por ordem decrescente da votação média. 
 
 `GET /covida/groups/{groupname}/ratedgames`
